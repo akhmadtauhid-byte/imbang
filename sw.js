@@ -1,6 +1,6 @@
 // Service worker: simpan file aplikasi agar bisa dibuka tanpa internet.
 // Naikkan angka versi setiap kali file aplikasi diganti, supaya HP pengguna memuat versi baru.
-const VERSI = 'imbang-v4';
+const VERSI = 'imbang-v5';
 const FILE = ['./', './index.html', './pustaka-menu.json', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
