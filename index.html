@@ -118,38 +118,37 @@ footer{text-align:center;font-size:12px;color:var(--teks2);margin:8px 0 16px}
   <div class="kartu utama" id="kartuTarget">
     <div class="kecil" id="sapaan">Selamat datang</div>
     <div id="targetKosong">
-      <h2>Mulai dengan hitung kebutuhan Anda</h2>
-      <p class="kecil">Isi berat, tinggi dan usia. Angkanya hanya disimpan di HP ini.</p>
+      <h2>Hitung kebutuhan Anda dulu</h2>
       <button class="tombol" onclick="buka('hitung')">Hitung sekarang</button>
     </div>
     <div id="targetAda" class="sembunyi">
-      <div class="kecil">Target kalori harian</div>
       <div class="angka-besar"><span id="berandaKkal">0</span> kkal</div>
       <div class="kecil" id="berandaKet"></div>
     </div>
   </div>
 
+  <div class="kartu" id="berandaMenu"></div>
+
   <div class="kartu" id="kartuJadwal">
-    <div class="baris"><h2>Jadwal hari ini</h2><span class="kecil" id="jadwalJamKini"></span></div>
+    <div class="baris"><h2>Jadwal</h2><span class="kecil" id="jadwalJamKini"></span></div>
     <div id="jadwalBeranda"></div>
   </div>
 
   <div class="kartu">
-    <div class="baris"><h2>Air minum hari ini</h2><span class="kecil" id="airTeks">0 dari 8 gelas</span></div>
+    <div class="baris"><h2>Air minum</h2><span class="kecil" id="airTeks">0 dari 8 gelas</span></div>
     <div class="air" id="airGelas"></div>
     <div id="airStatus"></div>
     <div class="baris">
-      <button class="tombol garis" onclick="ubahAir(-1)">− Gelas</button>
-      <button class="tombol" onclick="ubahAir(1)">+ 1 gelas (250 ml)</button>
+      <button class="tombol garis" onclick="ubahAir(-1)">− 1</button>
+      <button class="tombol" onclick="ubahAir(1)">+ 1 gelas</button>
     </div>
     <button class="tombol garis penuh" id="tombolPengingat" style="margin-top:8px" onclick="nyalakanPengingat()">Nyalakan pengingat minum</button>
     <p class="kecil" id="ketPengingat" style="margin:6px 0 0"></p>
   </div>
 
   <div class="kartu">
-    <div class="baris"><h2>Gerak hari ini</h2><span class="kecil" id="gerakTeks">0 dari 30 menit</span></div>
+    <div class="baris"><h2>Gerak</h2><span class="kecil" id="gerakTeks">0 dari 30 menit</span></div>
     <div style="background:var(--garis);border-radius:999px;height:12px;margin:10px 0;overflow:hidden"><div id="gerakBar" style="background:linear-gradient(90deg,#ff8fab,#c2255c);height:12px;width:0%;transition:width .3s"></div></div>
-    <p class="kecil" id="gerakSaran" style="margin:0 0 10px">Jalan kaki, bersepeda santai atau senam ringan.</p>
     <div class="baris">
       <button class="tombol garis" onclick="ubahGerak(-10)">− 10 menit</button>
       <button class="tombol" onclick="ubahGerak(10)">+ 10 menit</button>
@@ -159,63 +158,34 @@ footer{text-align:center;font-size:12px;color:var(--teks2);margin:8px 0 16px}
   <div class="kartu" id="berandaTantangan"></div>
 
   <div class="kartu">
-    <h2>Tips hari ini</h2>
-    <p id="tipsHariIni" style="margin:0">Memuat tips...</p>
-  </div>
-
-  <div class="kartu terkunci">
-    <h2>Paket Lengkap <span class="label-segera">Segera</span></h2>
-    <ul class="rapi">
-      <li>Menu mingguan otomatis sesuai target dan anggaran belanja</li>
-      <li>Daftar belanja dengan perkiraan harga pasar</li>
-      <li>Catatan makan, grafik berat badan, target bertahap</li>
-      <li>Tantangan 30 hari untuk makan, gerak, tidur dan kelola stres</li>
-    </ul>
+    <div class="kecil">Tips hari ini</div>
+    <p id="tipsHariIni" style="margin:4px 0 0">Memuat tips...</p>
   </div>
 </section>
 
 <!-- ============ HITUNG ============ -->
 <section id="hal-hitung" class="halaman">
   <div class="kartu">
-    <h2>Hitung kebutuhan harian</h2>
-    <p class="kecil">Data ini tidak dikirim ke mana pun. Hanya disimpan di HP ini.</p>
+    <h2>Data Anda</h2>
 
-    <label>Jenis kelamin</label>
     <div class="pilihan">
       <label><input type="radio" name="jk" value="L"><span>Laki-laki</span></label>
       <label><input type="radio" name="jk" value="P"><span>Perempuan</span></label>
     </div>
 
-    <label for="usia">Usia (tahun)</label>
-    <input type="number" id="usia" inputmode="numeric" min="18" max="100" placeholder="contoh: 35">
-
-    <label for="berat">Berat badan (kg)</label>
-    <input type="number" id="berat" inputmode="decimal" min="30" max="250" step="0.1" placeholder="contoh: 68">
-
-    <label for="tinggi">Tinggi badan (cm)</label>
-    <input type="number" id="tinggi" inputmode="decimal" min="120" max="220" step="0.1" placeholder="contoh: 160">
-
-    <label for="aktivitas">Aktivitas sehari-hari</label>
-    <select id="aktivitas">
-      <option value="1.2">Banyak duduk (kerja kantor, jarang olahraga)</option>
-      <option value="1.375">Ringan (jalan kaki, olahraga 1-3 kali seminggu)</option>
-      <option value="1.55">Sedang (olahraga 3-5 kali seminggu)</option>
-      <option value="1.725">Berat (kerja fisik atau olahraga hampir setiap hari)</option>
-    </select>
-
-    <div class="dua">
-      <div><label for="jamBangun">Jam bangun</label><input type="time" id="jamBangun" value="04:30"></div>
-      <div><label for="jamTidur">Jam tidur</label><input type="time" id="jamTidur" value="21:30"></div>
+    <div class="dua" style="grid-template-columns:1fr 1fr 1fr">
+      <div><label for="usia">Usia</label><input type="number" id="usia" inputmode="numeric" min="18" max="100" placeholder="tahun"></div>
+      <div><label for="berat">Berat</label><input type="number" id="berat" inputmode="decimal" min="30" max="250" step="0.1" placeholder="kg"></div>
+      <div><label for="tinggi">Tinggi</label><input type="number" id="tinggi" inputmode="decimal" min="120" max="220" step="0.1" placeholder="cm"></div>
     </div>
 
-    <label for="polaMakan">Pola makan</label>
-    <select id="polaMakan">
-      <option value="biasa">Biasa: 3 kali makan + 2 selingan</option>
-      <option value="12">Puasa intermiten 12:12 (makan dalam 12 jam)</option>
-      <option value="14">Puasa intermiten 14:10 (makan dalam 10 jam)</option>
-      <option value="16">Puasa intermiten 16:8 (makan dalam 8 jam)</option>
+    <label for="aktivitas">Aktivitas</label>
+    <select id="aktivitas">
+      <option value="1.2">Banyak duduk</option>
+      <option value="1.375">Ringan (olahraga 1-3x seminggu)</option>
+      <option value="1.55">Sedang (olahraga 3-5x seminggu)</option>
+      <option value="1.725">Berat (hampir setiap hari)</option>
     </select>
-    <p class="kecil" style="margin:4px 0 0">Puasa intermiten hanya mengatur jam makan. Total kalori tetap mengikuti target.</p>
 
     <label>Tujuan</label>
     <div class="pilihan">
@@ -224,64 +194,64 @@ footer{text-align:center;font-size:12px;color:var(--teks2);margin:8px 0 16px}
       <label><input type="radio" name="tujuan" value="naik"><span>Naik</span></label>
     </div>
 
-    <label>Apakah salah satu ini berlaku untuk Anda?</label>
-    <div class="centang"><input type="checkbox" class="kondisi" value="hamil" id="k1"><span>Sedang hamil</span></div>
-    <div class="centang"><input type="checkbox" class="kondisi" value="menyusui" id="k2"><span>Sedang menyusui</span></div>
-    <div class="centang"><input type="checkbox" class="kondisi" value="diabetes" id="k3"><span>Diabetes (kencing manis)</span></div>
+    <div class="dua">
+      <div><label for="jamBangun">Jam bangun</label><input type="time" id="jamBangun" value="04:30"></div>
+      <div><label for="jamTidur">Jam tidur</label><input type="time" id="jamTidur" value="21:30"></div>
+    </div>
+
+    <label for="polaMakan">Pola makan</label>
+    <select id="polaMakan">
+      <option value="biasa">Biasa (3x makan + 2 selingan)</option>
+      <option value="12">Puasa intermiten 12:12</option>
+      <option value="14">Puasa intermiten 14:10</option>
+      <option value="16">Puasa intermiten 16:8</option>
+    </select>
+
+    <label>Kondisi khusus (bila ada)</label>
+    <div class="centang"><input type="checkbox" class="kondisi" value="hamil" id="k1"><span>Hamil</span></div>
+    <div class="centang"><input type="checkbox" class="kondisi" value="menyusui" id="k2"><span>Menyusui</span></div>
+    <div class="centang"><input type="checkbox" class="kondisi" value="diabetes" id="k3"><span>Diabetes</span></div>
     <div class="centang"><input type="checkbox" class="kondisi" value="hipertensi" id="k4"><span>Tekanan darah tinggi</span></div>
     <div class="centang"><input type="checkbox" class="kondisi" value="ginjal" id="k5"><span>Penyakit ginjal</span></div>
-    <div class="centang"><input type="checkbox" class="kondisi" value="gangguan-makan" id="k6"><span>Pernah atau sedang mengalami gangguan makan</span></div>
+    <div class="centang"><input type="checkbox" class="kondisi" value="gangguan-makan" id="k6"><span>Gangguan makan</span></div>
 
     <div id="galatForm" class="bahaya-kotak sembunyi"></div>
     <button class="tombol penuh" style="margin-top:14px" onclick="hitung()">Hitung</button>
   </div>
 
   <div class="kartu sembunyi" id="kartuHasil">
-    <h2>Hasil Anda</h2>
+    <h2>Hasil</h2>
     <div class="hasil-grid">
+      <div class="kotak"><div class="kecil">Target kalori</div><div class="nilai" id="hTarget">-</div><div class="kecil">kkal/hari</div></div>
       <div class="kotak"><div class="kecil">IMT</div><div class="nilai" id="hIMT">-</div><div class="kecil" id="hIMTKat"></div></div>
-      <div class="kotak"><div class="kecil">Target kalori</div><div class="nilai" id="hTarget">-</div><div class="kecil">kkal per hari</div></div>
-      <div class="kotak"><div class="kecil">Kebutuhan dasar</div><div class="nilai" id="hTDEE">-</div><div class="kecil">kkal untuk menjaga berat</div></div>
       <div class="kotak"><div class="kecil">Air minum</div><div class="nilai" id="hAir">-</div><div class="kecil" id="hAirKet"></div></div>
+      <div class="kotak"><div class="kecil">Gerak</div><div class="nilai" id="hGerakMenit">-</div><div class="kecil" id="hGerakKet"></div></div>
     </div>
     <div id="hCatatan"></div>
     <div id="hJadwal"></div>
     <div id="hGerak"></div>
-    <p class="kecil">IMT memakai klasifikasi Kemenkes. Kalori memakai rumus Mifflin-St Jeor dikali faktor aktivitas. Ini perkiraan untuk edukasi, bukan saran medis.</p>
   </div>
 </section>
 
 <!-- ============ MENU ============ -->
 <section id="hal-menu" class="halaman">
   <div class="kartu utama">
-    <h2>Contoh menu sehari</h2>
-    <p class="kecil" style="margin:0">Masakan rumahan dengan takaran dapur. <span id="menuTargetKet"></span></p>
+    <h2 style="margin-bottom:4px">Pilih salah satu menu untuk hari ini</h2>
+    <div class="baris"><span class="kecil" id="menuPola"></span><button class="tombol garis" style="padding:6px 12px;font-size:13px" onclick="ubahPola()">Ubah pola</button></div>
+    <div class="kecil" id="menuTargetKet"></div>
   </div>
   <div id="daftarMenu"><div class="kartu">Memuat menu...</div></div>
-  <div class="kartu terkunci">
-    <h2>Menu mingguan otomatis <span class="label-segera">Paket Lengkap</span></h2>
-    <p class="kecil" style="margin:0">Menu 7 hari yang disesuaikan dengan target kalori dan anggaran belanja Anda, lengkap dengan daftar belanja.</p>
-  </div>
 </section>
 
 <!-- ============ TANTANGAN ============ -->
 <section id="hal-tantangan" class="halaman">
   <div id="isiTantangan"><div class="kartu">Memuat tantangan...</div></div>
-  <div class="kartu terkunci">
-    <h2>Tantangan lain <span class="label-segera">Paket Lengkap</span></h2>
-    <ul class="rapi">
-      <li>Gerak: jalan kaki bertahap sampai 150 menit seminggu</li>
-      <li>Tidur: jam tidur dan bangun yang teratur</li>
-      <li>Kelola stres: napas 4-7-8 dan jurnal syukur singkat</li>
-    </ul>
-  </div>
 </section>
 
 <!-- ============ DATA ============ -->
 <section id="hal-data" class="halaman">
   <div class="kartu">
     <h2>Cadangan data</h2>
-    <p class="kecil">Semua data hanya ada di HP ini. Simpan file cadangan secara rutin, terutama sebelum ganti HP atau membersihkan browser.</p>
     <p class="kecil" id="terakhirEkspor"></p>
     <button class="tombol penuh" onclick="ekspor()">Simpan file cadangan</button>
     <div style="height:8px"></div>
@@ -291,12 +261,16 @@ footer{text-align:center;font-size:12px;color:var(--teks2);margin:8px 0 16px}
   </div>
 
   <div class="kartu">
-    <h2>Tentang aplikasi</h2>
-    <p class="kecil">Aplikasi ini membantu edukasi gaya hidup sehat. Bukan saran medis, diagnosis atau terapi. Penderita diabetes, tekanan darah tinggi, penyakit ginjal, ibu hamil dan menyusui sebaiknya berkonsultasi dengan dokter atau ahli gizi sebelum mengubah pola makan.</p>
-    <p class="kecil" id="statusPustaka"></p>
+    <details>
+      <summary style="font-weight:700;cursor:pointer">Info dan sumber</summary>
+      <div id="isiInfo" class="kecil" style="margin-top:8px"></div>
+    </details>
+  </div>
+
+  <div class="kartu">
     <button class="tombol bahaya penuh" onclick="hapusSemua()">Hapus semua data di HP ini</button>
   </div>
-  <footer>Versi purwarupa 0.4</footer>
+  <footer>Versi purwarupa 0.5</footer>
 </section>
 
 </main>
@@ -313,15 +287,9 @@ footer{text-align:center;font-size:12px;color:var(--teks2);margin:8px 0 16px}
 <div class="modal sembunyi" id="modalAwal">
   <div class="isi">
     <h2 style="margin-top:0">Selamat datang di <span class="nama-app">Imbang</span></h2>
-    <ul class="rapi">
-      <li>Empat pilar seimbang: makan, gerak, tidur dan kelola stres.</li>
-      <li>Menu masakan rumah dengan takaran centong, potong dan mangkuk.</li>
-      <li>Tanpa daftar akun. Berat, tinggi dan catatan Anda hanya disimpan di HP ini.</li>
-      <li>Aplikasi ini untuk edukasi, bukan saran medis.</li>
-    </ul>
-    <div class="peringatan">Aplikasi ini untuk usia 18 tahun ke atas. Bila Anda hamil, menyusui, punya diabetes, tekanan darah tinggi, penyakit ginjal atau gangguan makan, konsultasikan pola makan dengan dokter atau ahli gizi.</div>
+    <p class="kecil">Untuk edukasi, bukan saran medis. Data Anda hanya tersimpan di HP ini.</p>
     <div class="centang"><input type="checkbox" id="setujuUsia"><span>Saya berusia 18 tahun atau lebih.</span></div>
-    <div class="centang"><input type="checkbox" id="setujuMedis"><span>Saya paham aplikasi ini bukan pengganti saran dokter atau ahli gizi.</span></div>
+    <div class="centang"><input type="checkbox" id="setujuMedis"><span>Saya paham ini bukan pengganti saran dokter atau ahli gizi.</span></div>
     <button class="tombol penuh" id="tombolMulai" disabled onclick="mulai()">Mulai</button>
   </div>
 </div>
@@ -435,49 +403,50 @@ function hitungKebutuhan(p){
   // Kondisi yang tidak boleh diberi defisit kalori otomatis
   const blokDefisit = ['hamil','menyusui','ginjal','gangguan-makan'].filter(k => p.kondisi.includes(k));
   if (blokDefisit.length > 0){
+    const lainnya = blokDefisit.filter(k => k !== 'hamil' && k !== 'menyusui');
+    if (tujuan === 'turun' && lainnya.length) catatan.push('Tanpa target turun karena ' + lainnya.map(k => ({ginjal:'penyakit ginjal','gangguan-makan':'gangguan makan'})[k]).join(', ') + '. Tanyakan target ke dokter atau ahli gizi.');
     if (tujuan === 'turun') tujuan = 'jaga';
     tingkat = 'peringatan';
-    catatan.push('Karena kondisi yang Anda centang (' + blokDefisit.map(k => ({hamil:'hamil',menyusui:'menyusui',ginjal:'penyakit ginjal','gangguan-makan':'gangguan makan'})[k]).join(', ') + '), aplikasi tidak memberi target pengurangan kalori. Bicarakan target yang aman dengan dokter atau ahli gizi.');
     if (p.kondisi.includes('gangguan-makan')){
       tingkat = 'bahaya';
-      catatan.push('Bila Anda sedang berjuang dengan pola makan, Anda tidak sendiri. Bicara dengan dokter, psikolog atau orang yang Anda percaya bisa sangat membantu.');
+      catatan.push('Bila sedang berjuang dengan pola makan, bicara dengan dokter atau psikolog.');
     }
   }
   // Diabetes dan tekanan darah tinggi: turun berat bertahap tetap boleh, dengan pengingat
   if (blokDefisit.length === 0 && (p.kondisi.includes('diabetes') || p.kondisi.includes('hipertensi'))){
     tingkat = 'peringatan';
-    catatan.push('Untuk diabetes atau tekanan darah tinggi, menurunkan berat badan secara bertahap umumnya membantu. Tetap bicarakan target dan obat Anda dengan dokter, karena kebutuhan bisa berubah saat pola makan berubah.');
-    if (p.kondisi.includes('hipertensi')) catatan.push('Untuk tekanan darah tinggi, batasi garam, kecap asin, ikan asin dan makanan kemasan.');
-    if (p.kondisi.includes('diabetes')) catatan.push('Untuk diabetes, bagi makan menjadi porsi teratur dan batasi minuman manis. Jangan melewatkan makan bila memakai obat penurun gula.');
+    catatan.push('Turun bertahap boleh; bicarakan obat Anda dengan dokter.');
+    if (p.kondisi.includes('hipertensi')) catatan.push('Batasi garam, kecap asin dan makanan kemasan.');
+    if (p.kondisi.includes('diabetes')) catatan.push('Jangan melewatkan makan bila minum obat penurun gula.');
   }
   const perluTenagaKes = p.kondisi.includes('hamil') || p.kondisi.includes('menyusui');
   if (perluTenagaKes){
-    catatan.push('Saat hamil atau menyusui, kebutuhan kalori biasanya lebih tinggi dan berbeda tiap orang. Aplikasi tidak menampilkan target kalori; tanyakan ke bidan, dokter atau ahli gizi.');
+    catatan.push('Hamil atau menyusui: tanyakan target kalori ke bidan atau dokter.');
   }
   if (tujuan === 'turun' && imt < 18.5){
     tujuan = 'jaga';
     tingkat = 'bahaya';
-    catatan.push('IMT Anda di bawah 18,5, jadi menurunkan berat badan tidak disarankan. Aplikasi menampilkan target menjaga berat. Pertimbangkan konsultasi dengan tenaga kesehatan.');
+    catatan.push('IMT di bawah 18,5: tidak disarankan menurunkan berat badan.');
   }
   if (tujuan === 'turun'){
     target = tdee - CONFIG.defisit;
     if (target < batas){
       target = Math.min(tdee, batas);
-      catatan.push('Target dinaikkan ke batas aman ' + angka(batas) + ' kkal. Diet di bawah batas ini tidak disarankan tanpa pengawasan.');
+      catatan.push('Target dinaikkan ke batas aman ' + angka(batas) + ' kkal.');
     }
     const kurang = tdee - target;
     if (kurang < 250){
-      catatan.push('Kebutuhan harian Anda sudah dekat batas aman, jadi pengurangan dari makanan dibuat kecil. Tambah gerak, misalnya jalan kaki 30 menit sehari, untuk membantu turun berat badan.');
+      catatan.push('Kebutuhan Anda dekat batas aman; bantu dengan menambah gerak.');
     } else {
       const kg = (kurang * 7 / 7700).toFixed(1).replace('.', ',');
-      catatan.push('Target ini kira-kira setara turun ' + kg + ' kg per minggu. Laju pelan lebih mudah dipertahankan.');
+      catatan.push('Perkiraan turun ' + kg + ' kg per minggu.');
     }
   } else if (tujuan === 'naik'){
     target = tdee + CONFIG.surplus;
-    catatan.push('Tambahan kalori sebaiknya dari makanan bergizi, misalnya lauk berprotein, kacang-kacangan dan buah.');
+    catatan.push('Tambah dari lauk berprotein, kacang-kacangan dan buah.');
   }
   if (tujuan === 'jaga' && imt >= 18.5 && imt <= 25 && p.tujuan === 'jaga'){
-    catatan.push('Berat badan Anda di rentang normal. Fokus pada pola makan seimbang dan aktif bergerak.');
+    // berat normal: tanpa catatan tambahan
   }
   // Pola makan intermiten: hanya untuk yang aman
   let pola = p.pola || 'biasa';
@@ -486,13 +455,13 @@ function hitungKebutuhan(p){
     if (larang.length || imt < 18.5){
       pola = 'biasa';
       tingkat = tingkat === 'bahaya' ? 'bahaya' : 'peringatan';
-      catatan.push('Puasa intermiten tidak disarankan untuk ' + (larang.length ? larang.map(k => ({hamil:'ibu hamil',menyusui:'ibu menyusui',diabetes:'penderita diabetes','gangguan-makan':'yang pernah mengalami gangguan makan'})[k]).join(', ') : 'IMT di bawah 18,5') + ', jadi aplikasi memakai pola makan biasa. Bicarakan dengan dokter bila tetap ingin mencoba.');
+      catatan.push('Puasa intermiten tidak disarankan untuk ' + (larang.length ? larang.map(k => ({hamil:'ibu hamil',menyusui:'ibu menyusui',diabetes:'diabetes','gangguan-makan':'gangguan makan'})[k]).join(', ') : 'IMT di bawah 18,5') + '; memakai pola biasa.');
     } else {
       if (p.kondisi.includes('hipertensi') || p.kondisi.includes('ginjal')){
         tingkat = tingkat === 'bahaya' ? 'bahaya' : 'peringatan';
-        catatan.push('Karena tekanan darah tinggi atau penyakit ginjal, bicarakan puasa intermiten dengan dokter dulu, terutama bila minum obat. Tetap minum air cukup saat jam puasa.');
+        catatan.push('Tanyakan ke dokter dulu sebelum puasa intermiten.');
       }
-      catatan.push('Puasa intermiten ' + ({'12':'12:12','14':'14:10','16':'16:8'})[pola] + ': makan hanya di jam makan, di luar itu cukup air putih, teh atau kopi tanpa gula. Bila pusing, lemas atau gemetar, hentikan dan makan.');
+      catatan.push('Di luar jam makan, cukup air putih, teh atau kopi tanpa gula.');
     }
   }
   // Air: sekitar 30 ml per kg berat badan, 1 gelas = 250 ml, dibatasi 6-12 gelas
@@ -501,7 +470,7 @@ function hitungKebutuhan(p){
   airMl = gelas * 250;
   if (p.kondisi.includes('ginjal')){
     airMl = null; gelas = null;
-    catatan.push('Untuk penyakit ginjal, jumlah minum perlu mengikuti batas dari dokter. Aplikasi tidak memberi target minum; Anda tetap bisa mencatat gelas yang diminum.');
+    catatan.push('Ginjal: ikuti batas minum dari dokter.');
   }
   return { imt, kat, bmr, tdee, target: perluTenagaKes ? null : Math.round(target / 10) * 10, tujuanDipakai: tujuan, catatan, tingkat, airMl, gelas, polaDipakai: pola };
 }
@@ -550,14 +519,14 @@ function tampilHasil(h){
   $('kartuHasil').classList.remove('sembunyi');
   $('hIMT').textContent = h.imt.toFixed(1).replace('.', ',');
   $('hIMTKat').textContent = h.kat.nama;
-  $('hTarget').textContent = h.target ? angka(h.target) : 'Tanya tenaga kesehatan';
-  $('hTDEE').textContent = angka(h.tdee);
+  $('hTarget').textContent = h.target ? angka(h.target) : 'Tanya dokter';
   $('hAir').textContent = h.gelas ? h.gelas + ' gelas' : 'Ikuti dokter';
-  $('hAirKet').textContent = h.gelas ? angka(h.airMl) + ' ml (1 gelas = 250 ml)' : 'batas minum dari dokter';
-  const kelas = h.tingkat === 'bahaya' ? 'bahaya-kotak' : (h.tingkat === 'peringatan' ? 'peringatan' : 'info-kotak');
-  $('hCatatan').innerHTML = h.catatan.map(c => '<div class="' + kelas + '">' + esc(c) + '</div>').join('');
-  if (h.gerak) tampilRencanaGerak(h.gerak); else $('hGerak').innerHTML = '';
+  $('hAirKet').textContent = h.gelas ? angka(h.airMl) + ' ml' : 'batas dari dokter';
+  if (h.gerak){ $('hGerakMenit').textContent = h.gerak.target + ' menit'; $('hGerakKet').textContent = 'mulai ' + h.gerak.mulai + ' menit/hari'; }
+  const kelas = h.tingkat === 'bahaya' ? 'bahaya-kotak' : 'peringatan';
+  $('hCatatan').innerHTML = h.catatan.map(c => '<div class="' + kelas + '" style="padding:7px 10px;margin:6px 0">' + esc(c) + '</div>').join('');
   tampilJadwalHasil(h);
+  if (h.gerak) tampilRencanaGerak(h.gerak); else $('hGerak').innerHTML = '';
   $('kartuHasil').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
@@ -650,25 +619,24 @@ function jamUntukWaktu(namaWaktu){
 }
 function tampilJadwalHasil(h){
   const j = jadwalProfil();
-  const gelas = h.gelas;
-  let html = '<h3>Jadwal harian' + (j.intermiten ? ' · puasa intermiten ' + ({'12':'12:12','14':'14:10','16':'16:8'})[j.intermiten] : '') + '</h3>' +
-    (j.intermiten ? '<div class="info-kotak"><b>Jam makan ' + jamTeks(j.buka) + ' sampai ' + jamTeks(j.tutup) + '.</b> Di luar jam ini hanya minum air putih, teh atau kopi tanpa gula.</div>' : '') + j.daftar.map(d => '<div class="jadwal-baris"><span class="jam">' + jamTeks(d.jam) + '</span><span>' + esc(d.nama) + (d.ket ? '<br><span class="ket">' + esc(d.ket) + '</span>' : '') + '</span></div>').join('');
-  if (gelas) html += '<p class="kecil" style="margin:8px 0 4px"><b>Jam minum ' + gelas + ' gelas (' + angka(gelas * 250) + ' ml):</b> ' + jadwalMinum(j, gelas).join(', ') + '.</p>';
-  if (j.lamaTidur < 7) html += '<div class="peringatan">Waktu tidur Anda kurang dari 7 jam. Orang dewasa umumnya butuh 7 sampai 9 jam; kurang tidur membuat lapar lebih sulit dikendalikan.</div>';
-  if (j.lamaTidur > 9.5) html += '<div class="peringatan">Waktu tidur Anda lebih dari 9 jam. Bila sering merasa lelah walau tidur lama, pertimbangkan berkonsultasi.</div>';
-  html += '<p class="kecil">Jadwal dihitung dari jam bangun dan jam tidur Anda. Jam makan bisa digeser sesuai kerja dan waktu salat.</p>';
+  let html = '<h3>Jadwal' + (j.intermiten ? ' · puasa ' + ({'12':'12:12','14':'14:10','16':'16:8'})[j.intermiten] + ', makan ' + jamTeks(j.buka) + '–' + jamTeks(j.tutup) : '') + '</h3>' +
+    j.daftar.map(d => '<div class="jadwal-baris"><span class="jam">' + jamTeks(d.jam) + '</span><span>' + esc(d.nama) + '</span></div>').join('');
+  if (h.gelas) html += '<p class="kecil" style="margin:8px 0 0">Jam minum: ' + jadwalMinum(j, h.gelas).join(', ') + '</p>';
+  if (j.lamaTidur < 7) html += '<div class="peringatan" style="padding:7px 10px">Tidur kurang dari 7 jam.</div>';
   $('hJadwal').innerHTML = html;
 }
+
 function tampilJadwalBeranda(){
   const j = jadwalProfil();
   const d = new Date(); let kini = d.getHours() * 60 + d.getMinutes();
   if (j.tidur >= 1440 && kini < j.bangun) kini += 1440;
   $('jadwalJamKini').textContent = 'Sekarang ' + jamTeks(d.getHours() * 60 + d.getMinutes());
-  const idxBerikut = j.daftar.findIndex(x => x.jam >= kini);
-  $('jadwalBeranda').innerHTML = j.daftar.map((x, i) => {
-    const kelas = i === idxBerikut ? ' berikut' : (x.jam < kini ? ' lewat' : '');
-    return '<div class="jadwal-baris' + kelas + '"><span class="jam">' + jamTeks(x.jam) + '</span><span>' + esc(x.nama) + (i === idxBerikut ? ' <span class="label-segera">Berikutnya</span>' : '') + '</span></div>';
-  }).join('') + (PROFIL ? '' : '<p class="kecil" style="margin:8px 0 0">Jadwal memakai jam bangun 04.30 dan tidur 21.30. Ubah di menu Hitung.</p>');
+  let idx = j.daftar.findIndex(x => x.jam >= kini);
+  const baris = (x, i) => '<div class="jadwal-baris' + (i === idx ? ' berikut' : '') + '"><span class="jam">' + jamTeks(x.jam) + '</span><span>' + esc(x.nama) + '</span></div>';
+  if (idx === -1){ $('jadwalBeranda').innerHTML = '<p class="kecil" style="margin:0">Jadwal hari ini selesai. Selamat istirahat.</p>'; return; }
+  const dekat = j.daftar.slice(idx, idx + 3).map((x, k) => baris(x, idx + k)).join('');
+  const semua = j.daftar.map(baris).join('');
+  $('jadwalBeranda').innerHTML = dekat + '<details style="margin-top:6px"><summary class="kecil" style="cursor:pointer">Lihat semua</summary>' + semua + '</details>';
 }
 
 // ===================== RENCANA GERAK =====================
@@ -693,29 +661,23 @@ function rencanaGerak(p, h){
     mulai = Math.min(mulai, 15);
   }
   if (kondisiBerisiko.length){
-    catatan.push('Bicarakan dulu dengan dokter sebelum menambah olahraga. Pilih intensitas ringan sampai sedang: masih bisa bicara saat bergerak. Hindari angkat beban berat dan menahan napas saat mengejan.');
+    catatan.push('Tanyakan ke dokter sebelum menambah olahraga; pilih intensitas ringan sampai sedang.');
   }
-  if (p.kondisi.includes('hipertensi')) catatan.push('Untuk tekanan darah tinggi, mulai dan akhiri dengan pemanasan serta pendinginan 5 menit.');
-  if (p.kondisi.includes('diabetes')) catatan.push('Untuk diabetes, bawa camilan manis kecil saat olahraga bila memakai obat penurun gula, dan periksa kaki setelahnya.');
-  if (p.kondisi.includes('hamil')) catatan.push('Saat hamil, pilih jalan kaki atau senam hamil yang dianjurkan bidan.');
-  if (h.imt >= 30) catatan.push('Pilih gerak yang ringan untuk lutut, seperti jalan kaki, bersepeda santai atau senam di kursi.');
-  catatan.push('Hentikan dan cari pertolongan bila muncul nyeri dada, sesak berat, pusing hebat atau jantung berdebar tidak biasa.');
+  // (hipertensi: pemanasan dijelaskan di Info)
+  if (p.kondisi.includes('diabetes')) catatan.push('Diabetes: bawa camilan manis kecil saat olahraga bila minum obat gula.');
+  if (p.kondisi.includes('hamil')) catatan.push('Hamil: pilih jalan kaki atau senam hamil.');
+  if (h.imt >= 30) catatan.push('Pilih jalan kaki, sepeda santai atau senam di kursi.');
+  catatan.push('Berhenti bila nyeri dada, sesak berat atau pusing hebat.');
   const tampilKkal = !p.kondisi.includes('gangguan-makan');
   const daftar = AKTIVITAS_GERAK.map(a => ({ nama: a.nama, menit: target, kkal: kkalGerak(a.met, p.berat, target) }));
   return { target, mulai, hari: 5, daftar, catatan, tampilKkal, kekuatan: tujuan === 'naik' || tujuan === 'jaga' || tujuan === 'turun' };
 }
 function tampilRencanaGerak(r){
-  const baris = r.daftar.map(a => '<tr><td>' + esc(a.nama) + '</td><td>' + a.menit + ' menit</td>' + (r.tampilKkal ? '<td>± ' + a.kkal + ' kkal</td>' : '') + '</tr>').join('');
-  const kepala = '<tr><th>Pilih salah satu</th><th>Durasi</th>' + (r.tampilKkal ? '<th>Terbakar</th>' : '') + '</tr>';
-  const bertahap = r.mulai < r.target ? 'Mulai dari <b>' + r.mulai + ' menit</b> sehari, tambah 5 menit setiap minggu sampai ' + r.target + ' menit.' : 'Pertahankan ' + r.target + ' menit sehari.';
-  $('hGerak').innerHTML = '<h3>Gerak harian</h3>' +
-    '<div class="hasil-grid"><div class="kotak"><div class="kecil">Target gerak</div><div class="nilai">' + r.target + ' menit</div><div class="kecil">sehari, ' + r.hari + ' hari seminggu</div></div>' +
-    '<div class="kotak"><div class="kecil">Mulai dari</div><div class="nilai">' + r.mulai + ' menit</div><div class="kecil">boleh dibagi 2-3 kali</div></div></div>' +
-    '<p style="font-size:14px;margin:10px 0 4px">' + bertahap + '</p>' +
-    '<table class="tabel">' + kepala + baris + '</table>' +
-    '<p class="kecil" style="margin:4px 0">Tambah latihan kekuatan ringan 2 kali seminggu, misalnya duduk-berdiri dari kursi atau push-up ke dinding, 2 set masing-masing 10 kali.</p>' +
-    r.catatan.map(c => '<div class="peringatan">' + esc(c) + '</div>').join('') +
-    (r.tampilKkal ? '<p class="kecil">Angka kalori terbakar adalah perkiraan dari nilai MET dan berat badan Anda. Target kalori makan sudah memperhitungkan aktivitas yang Anda pilih.</p>' : '');
+  const baris = r.daftar.map(a => '<tr><td>' + esc(a.nama) + '</td>' + (r.tampilKkal ? '<td>± ' + a.kkal + ' kkal</td>' : '') + '</tr>').join('');
+  $('hGerak').innerHTML = '<h3>Gerak ' + r.target + ' menit, ' + r.hari + ' hari seminggu</h3>' +
+    (r.mulai < r.target ? '<p class="kecil" style="margin:0 0 4px">Mulai ' + r.mulai + ' menit, tambah 5 menit tiap minggu.</p>' : '') +
+    '<table class="tabel">' + baris + '</table>' +
+    r.catatan.map(c => '<div class="peringatan" style="padding:7px 10px;margin:6px 0">' + esc(c) + '</div>').join('');
 }
 
 // ===================== BERANDA =====================
@@ -729,12 +691,13 @@ async function segarkanBeranda(){
     const h = PROFIL.hasil;
     const tj = {turun:'turun berat badan', jaga:'menjaga berat badan', naik:'menaikkan berat badan'}[h.tujuanDipakai];
     $('berandaKkal').textContent = angka(h.target || h.tdee);
-    $('berandaKet').textContent = (h.target ? 'Untuk ' + tj : 'Kebutuhan dasar; target ditentukan bersama tenaga kesehatan') + ' · IMT ' + h.imt.toFixed(1).replace('.', ',') + ' (' + h.kat.nama + ')';
+    $('berandaKet').textContent = (h.target ? 'Target ' + tj : 'Kebutuhan dasar, target tanya dokter') + ' · IMT ' + h.imt.toFixed(1).replace('.', ',');
   } else {
     $('targetKosong').classList.remove('sembunyi');
     $('targetAda').classList.add('sembunyi');
   }
   tampilJadwalBeranda();
+  await tampilMenuBeranda();
   await tampilAir();
   await tampilGerak();
   await tampilTantanganBeranda();
@@ -758,35 +721,30 @@ async function tampilAir(){
   const jumlah = air[tanggalHariIni()] || 0;
   const st = statusAir(jumlah);
   const target = st.target;
-  $('airTeks').textContent = target ? jumlah + ' dari ' + target + ' gelas' : jumlah + ' gelas';
+  $('airTeks').textContent = target ? jumlah + ' / ' + target + ' gelas · ' + angka(jumlah * 250) + ' ml' : jumlah + ' gelas · ' + angka(jumlah * 250) + ' ml';
   let html = '';
   for (let i = 0; i < Math.max(target || 0, jumlah); i++) html += '<div class="gelas' + (i < jumlah ? ' isi' : '') + '"></div>';
   $('airGelas').innerHTML = html;
-  let pesan;
-  if (!target){
-    pesan = '<div class="info-kotak">Sudah ' + angka(jumlah * 250) + ' ml. Ikuti batas minum dari dokter Anda.</div>';
-  } else if (jumlah >= target){
-    pesan = '<div class="info-kotak">Target minum hari ini tercapai: ' + angka(jumlah * 250) + ' ml. Hebat!</div>';
-  } else if (st.kurang > 0){
-    pesan = '<div class="bahaya-kotak"><b>Kurang minum ' + st.kurang + ' gelas (' + angka(st.kurang * 250) + ' ml).</b> Sampai jam ini seharusnya sudah ' + st.seharusnya + ' gelas. Minum 1 gelas sekarang. Sisa hari ini ' + (target - jumlah) + ' gelas (' + angka((target - jumlah) * 250) + ' ml).</div>';
-  } else {
-    pesan = '<div class="info-kotak">Sesuai jadwal: ' + angka(jumlah * 250) + ' ml dari ' + angka(target * 250) + ' ml.' + (st.berikut ? ' Gelas berikutnya sekitar pukul ' + st.berikut + '.' : '') + '</div>';
-  }
+  let pesan = '';
+  if (!target) pesan = '<div class="info-kotak" style="padding:7px 10px">Ikuti batas minum dari dokter.</div>';
+  else if (jumlah >= target) pesan = '<div class="info-kotak" style="padding:7px 10px">Target minum tercapai.</div>';
+  else if (st.kurang > 0) pesan = '<div class="bahaya-kotak" style="padding:7px 10px"><b>Kurang ' + st.kurang + ' gelas (' + angka(st.kurang * 250) + ' ml).</b> Minum sekarang.</div>';
+  else if (st.berikut) pesan = '<div class="info-kotak" style="padding:7px 10px">Sesuai jadwal. Berikutnya ' + st.berikut + '.</div>';
   $('airStatus').innerHTML = pesan;
   perbaruiTombolPengingat();
   return st;
 }
+
 // ===================== PENGINGAT MINUM =====================
 // Pengingat hanya bisa muncul selama aplikasi terbuka atau berjalan di latar belakang.
 function perbaruiTombolPengingat(){
   const ada = 'Notification' in window;
   const izin = ada ? Notification.permission : 'tidak-ada';
   const t = $('tombolPengingat'), k = $('ketPengingat');
-  if (!ada){ t.classList.add('sembunyi'); k.textContent = 'Browser ini belum mendukung notifikasi. Status kurang minum tetap tampil di kartu ini.'; return; }
-  if (izin === 'granted'){ t.classList.add('sembunyi'); k.textContent = 'Pengingat minum aktif selama aplikasi terbuka atau berjalan di latar belakang. Bila aplikasi ditutup penuh, pengingat tidak muncul.'; }
-  else if (izin === 'denied'){ t.classList.add('sembunyi'); k.textContent = 'Notifikasi diblokir di browser. Buka pengaturan situs untuk mengizinkannya.'; }
-  else { t.classList.remove('sembunyi'); k.textContent = 'Pengingat muncul saat Anda tertinggal jadwal minum, selama aplikasi terbuka atau berjalan di latar belakang.'; }
+  t.classList.toggle('sembunyi', !(ada && izin === 'default'));
+  k.textContent = izin === 'granted' ? 'Pengingat aktif selama aplikasi terbuka.' : (izin === 'denied' ? 'Notifikasi diblokir di pengaturan browser.' : '');
 }
+
 async function nyalakanPengingat(){
   if (!('Notification' in window)) return;
   const izin = await Notification.requestPermission();
@@ -827,15 +785,10 @@ async function tampilGerak(){
   const menit = gerak[tanggalHariIni()] || 0;
   const r = PROFIL && PROFIL.hasil && PROFIL.hasil.gerak;
   const target = r ? (r.mulai < r.target ? r.mulai : r.target) : 30;
-  $('gerakTeks').textContent = menit + ' dari ' + target + ' menit';
+  $('gerakTeks').textContent = menit + ' / ' + target + ' menit' + (menit >= target ? ' ✓' : '');
   $('gerakBar').style.width = Math.min(100, Math.round(menit / target * 100)) + '%';
-  if (r && r.tampilKkal && PROFIL.berat){
-    const kkal = kkalGerak(4.3, PROFIL.berat, menit);
-    $('gerakSaran').textContent = menit > 0 ? 'Setara jalan cepat sekitar ' + kkal + ' kkal. ' + (menit >= target ? 'Target hari ini tercapai!' : 'Sisa ' + (target - menit) + ' menit.') : 'Jalan kaki, bersepeda santai atau senam ringan. Boleh dicicil 10 menit.';
-  } else {
-    $('gerakSaran').textContent = menit >= target ? 'Target hari ini tercapai!' : 'Jalan kaki, bersepeda santai atau senam ringan. Boleh dicicil 10 menit.';
-  }
 }
+
 async function ubahGerak(n){
   const gerak = (await ambil('gerak')) || {};
   const k = tanggalHariIni();
@@ -865,56 +818,68 @@ function teksCentong(setengah){
   return utuh + (sisa ? ' 1/2' : '') + ' centong';
 }
 function saranPenyesuaian(selisih, tujuan, target){
-  if (Math.abs(selisih) < 100) return 'Sudah pas dengan target Anda.';
+  if (Math.abs(selisih) < 100) return 'Pas dengan target Anda.';
   if (selisih < 0){
     const lebih = -selisih;
-    if (lebih <= 130) return 'Menu ini sedikit di atas target Anda. Kurangi nasi 1/2 centong (50 g) dalam sehari.';
-    if (lebih <= 230) return 'Menu ini di atas target Anda. Kurangi nasi 1 centong (100 g) dalam sehari, misalnya nasi malam.';
-    return 'Menu ini jauh di atas target Anda. Kurangi nasi 1 centong (100 g) dan ganti selingan dengan buah, atau pilih menu lain.';
+    if (lebih <= 130) return 'Kurangi nasi 1/2 centong (50 g).';
+    return 'Kurangi nasi 1 centong (100 g).';
   }
-  // Menu di bawah target: tambah sedikit demi sedikit, dengan batas wajar
-  const opsi = [
-    { kunci:'nasi', kkal:88, maks:4 },   // 1/2 centong, paling banyak 2 centong
-    { kunci:'tempe', kkal:80, maks:2 },
-    { kunci:'buah', kkal:50, maks:2 }
-  ];
+  const opsi = [ { kunci:'nasi', kkal:88, maks:4 }, { kunci:'tempe', kkal:80, maks:2 }, { kunci:'buah', kkal:50, maks:2 } ];
   const jumlah = { nasi:0, tempe:0, buah:0 };
   let sisa = selisih, tambah = 0, maju = true;
   while (sisa >= 60 && maju){
     maju = false;
-    for (const o of opsi){
-      if (sisa >= 60 && jumlah[o.kunci] < o.maks){ jumlah[o.kunci]++; sisa -= o.kkal; tambah += o.kkal; maju = true; }
-    }
+    for (const o of opsi){ if (sisa >= 60 && jumlah[o.kunci] < o.maks){ jumlah[o.kunci]++; sisa -= o.kkal; tambah += o.kkal; maju = true; } }
   }
   const bagian = [];
   if (jumlah.nasi) bagian.push(teksCentong(jumlah.nasi) + ' nasi (' + (jumlah.nasi * 50) + ' g)');
-  if (jumlah.tempe) bagian.push((jumlah.tempe * 2) + ' potong sedang tempe (' + (jumlah.tempe * 50) + ' g)');
-  if (jumlah.buah) bagian.push(jumlah.buah + ' porsi buah (misalnya ' + jumlah.buah + ' pisang sedang, ' + (jumlah.buah * 50) + ' g)');
-  const daftar = bagian.length > 1 ? bagian.slice(0, -1).join(', ') + ' dan ' + bagian.slice(-1) : bagian[0];
-  let teks = (tujuan === 'turun' && target)
-    ? 'Walau tujuan Anda turun berat badan, tubuh Anda tetap butuh sekitar ' + angka(target) + ' kkal sehari agar turunnya aman. Menu ini lebih kecil, jadi tambah ' + daftar + ' dalam sehari (sekitar +' + tambah + ' kkal).'
-    : 'Menu ini di bawah target Anda. Tambah ' + daftar + ' dalam sehari (sekitar +' + tambah + ' kkal).';
-  if (sisa > 150) teks += ' Kebutuhan Anda masih lebih besar dari menu contoh ini, jadi porsi lauk dan sayur juga boleh ditambah.';
-  return teks;
+  if (jumlah.tempe) bagian.push((jumlah.tempe * 2) + ' ptg tempe (' + (jumlah.tempe * 50) + ' g)');
+  if (jumlah.buah) bagian.push(jumlah.buah + ' buah (' + (jumlah.buah * 50) + ' g)');
+  return 'Tambah ' + bagian.join(' + ') + ' agar cukup ' + angka(target) + ' kkal.';
 }
-function tampilMenu(){
-  if (!PUSTAKA){ $('daftarMenu').innerHTML = '<div class="kartu">Menu belum bisa dimuat. Pastikan file ' + esc(CONFIG.fileMenu) + ' ada di folder yang sama, lalu buka lewat GitHub Pages.</div>'; return; }
+
+async function pilihMenu(id){
+  await simpan('menuHari', { tanggal: tanggalHariIni(), id });
+  tampilMenu(); tampilMenuBeranda();
+}
+async function menuHariIni(){
+  const m = await ambil('menuHari');
+  return (m && m.tanggal === tanggalHariIni()) ? m.id : null;
+}
+function ubahPola(){
+  buka('hitung');
+  setTimeout(() => { $('polaMakan').scrollIntoView({behavior:'smooth', block:'center'}); $('polaMakan').focus(); }, 50);
+}
+async function tampilMenu(){
+  if (!PUSTAKA){ $('daftarMenu').innerHTML = '<div class="kartu">Menu belum bisa dimuat.</div>'; return; }
   const target = PROFIL && PROFIL.hasil ? PROFIL.hasil.target : null;
   const jj = jadwalProfil();
-  $('menuTargetKet').textContent = (target ? 'Target Anda ' + angka(target) + ' kkal per hari.' : 'Isi menu Hitung dulu agar menu dibandingkan dengan target Anda.') +
-    (jj.intermiten ? ' Jam makan ' + jamTeks(jj.buka) + ' sampai ' + jamTeks(jj.tutup) + '.' : '');
+  $('menuPola').textContent = jj.intermiten ? 'Puasa ' + ({'12':'12:12','14':'14:10','16':'16:8'})[jj.intermiten] + ' · makan ' + jamTeks(jj.buka) + '–' + jamTeks(jj.tutup) : 'Pola makan biasa';
+  $('menuTargetKet').textContent = target ? 'Target ' + angka(target) + ' kkal/hari' : '';
+  const dipilih = await menuHariIni();
   $('daftarMenu').innerHTML = PUSTAKA.menuContoh.map(m => {
     const t = totalMenu(m);
+    const aktif = dipilih === m.id;
     const blok = m.waktu.map(w =>
       '<div class="makan"><h3 style="margin:4px 0"><span class="jam">' + jamUntukWaktu(w.nama) + '</span> ' + esc(w.nama) + '</h3>' +
-      w.item.map(i => '<div class="item"><span>' + esc(i.nama) + ' · ' + esc(i.porsi) + (i.berat ? ' <span class="kecil">(' + esc(i.berat) + ')</span>' : '') + '</span><span>' + i.kkal + ' kkal</span></div>').join('') +
+      w.item.map(i => '<div class="item"><span>' + esc(i.nama) + ' · ' + esc(i.porsi) + (i.berat ? ' <span class="kecil">(' + esc(i.berat) + ')</span>' : '') + '</span><span>' + i.kkal + '</span></div>').join('') +
       '</div>').join('');
-    const saran = target ? '<div class="peringatan">' + esc(saranPenyesuaian(target - t.kkal, PROFIL.hasil.tujuanDipakai, target)) + '</div>' : '';
-    return '<div class="kartu"><div class="baris"><h2 style="margin:0">' + esc(m.nama) + '</h2></div>' +
-      '<div class="kecil">' + esc(m.keterangan) + '</div>' +
-      '<div class="baris" style="margin:8px 0"><span><b>' + angka(t.kkal) + ' kkal</b> sehari</span><span class="kecil">± Rp' + angka(t.harga) + ' per orang</span></div>' +
+    const saran = target ? '<div class="peringatan" style="padding:7px 10px">' + esc(saranPenyesuaian(target - t.kkal, PROFIL.hasil.tujuanDipakai, target)) + '</div>' : '';
+    return '<div class="kartu"' + (aktif ? ' style="border:2px solid var(--hijau)"' : '') + '>' +
+      '<div class="baris"><h2 style="margin:0">' + esc(m.nama) + '</h2><span class="kecil">' + angka(t.kkal) + ' kkal</span></div>' +
+      '<button class="tombol' + (aktif ? '' : ' garis') + ' penuh" style="margin:10px 0 4px" onclick="pilihMenu(\'' + m.id + '\')">' + (aktif ? '✓ Menu hari ini' : 'Pakai menu ini') + '</button>' +
       saran + blok + '</div>';
-  }).join('') + '<div class="kartu"><h2>Sumber takaran</h2><p class="kecil" style="margin:0">' + esc(PUSTAKA.catatanTakaran || '') + '</p><p class="kecil" style="margin:6px 0 0">Nilai kalori masakan dan harga masih perkiraan contoh dan akan dihitung ulang dari Tabel Komposisi Pangan Indonesia serta ditinjau ahli gizi.</p></div>';
+  }).join('');
+}
+async function tampilMenuBeranda(){
+  const el = $('berandaMenu');
+  if (!PUSTAKA){ el.innerHTML = ''; el.classList.add('sembunyi'); return; }
+  el.classList.remove('sembunyi');
+  const id = await menuHariIni();
+  const m = id && PUSTAKA.menuContoh.find(x => x.id === id);
+  el.innerHTML = m
+    ? '<div class="baris"><div><div class="kecil">Menu hari ini</div><b>' + esc(m.nama) + '</b></div><button class="tombol garis" style="padding:8px 12px" onclick="buka(\'menu\')">Lihat</button></div>'
+    : '<div class="baris"><b>Belum pilih menu hari ini</b><button class="tombol" style="padding:8px 12px" onclick="buka(\'menu\')">Pilih menu</button></div>';
 }
 
 // ===================== TANTANGAN =====================
@@ -971,7 +936,7 @@ async function tampilTantangan(){
     grid += '</div>';
     const lewat = s.hariKe > 7 ? '<div class="peringatan">Tujuh hari sudah lewat. Anda tetap bisa menyelesaikan sisa tugas, atau mulai ulang.</div>' : '';
     html += '<div class="kartu"><div class="baris"><b>Hari ke-' + idx + ' dari 7</b><span class="kecil">' + s.jumlah + ' selesai</span></div>' + grid + lewat +
-      '<h3>Tugas hari ini</h3><p style="margin:0 0 4px">' + esc(tugas.tugas) + '</p><p class="kecil" style="margin:0 0 12px">Kenapa: ' + esc(tugas.alasan) + '</p>' +
+      '<h3>Tugas hari ini</h3><p style="margin:0 0 12px">' + esc(tugas.tugas) + '</p>' +
       (sudah ? '<button class="tombol penuh" disabled>Sudah dicentang hari ini ✓</button>' : '<button class="tombol penuh" onclick="centangHariIni()">Sudah saya lakukan</button>') +
       '<div style="height:8px"></div><button class="tombol garis penuh" onclick="ulangTantangan()">Mulai ulang</button></div>';
   }
@@ -997,9 +962,16 @@ async function tampilTantanganBeranda(){
 // ===================== CADANGAN DATA =====================
 async function tampilData(){
   const t = await ambil('terakhirEkspor');
-  $('terakhirEkspor').textContent = t ? 'Cadangan terakhir: ' + t : 'Belum pernah membuat cadangan.';
-  $('statusPustaka').textContent = PUSTAKA ? 'Pustaka menu versi ' + PUSTAKA.versi + '.' : 'Pustaka menu belum dimuat.';
+  $('terakhirEkspor').textContent = t ? 'Terakhir disimpan: ' + t : 'Belum pernah disimpan. Simpan sebelum ganti HP.';
+  $('isiInfo').innerHTML =
+    '<p><b>Tentang.</b> Imbang membantu edukasi gaya hidup sehat, bukan saran medis, diagnosis atau terapi. Penderita diabetes, tekanan darah tinggi, penyakit ginjal, ibu hamil dan menyusui sebaiknya berkonsultasi dengan dokter atau ahli gizi.</p>' +
+    '<p><b>Perhitungan.</b> IMT memakai klasifikasi Kemenkes. Kalori memakai rumus Mifflin-St Jeor dikali faktor aktivitas, dengan batas bawah 1.200 kkal (perempuan) dan 1.500 kkal (laki-laki). Air sekitar 30 ml per kg berat badan, 1 gelas = 250 ml. Kalori terbakar dari nilai MET Compendium of Physical Activities.</p>' +
+    '<p><b>Takaran.</b> ' + esc(PUSTAKA ? PUSTAKA.catatanTakaran : '') + ' Nilai kalori masakan dan harga masih perkiraan contoh (pustaka versi ' + esc(PUSTAKA ? PUSTAKA.versi : '-') + ').</p>' +
+    '<p><b>Gerak.</b> Untuk tekanan darah tinggi, lakukan pemanasan dan pendinginan 5 menit. Hindari angkat beban berat dan menahan napas.</p>' +
+    '<p><b>Pengingat minum.</b> Notifikasi hanya muncul selama aplikasi terbuka atau berjalan di latar belakang.</p>' +
+    '<p><b>Data.</b> Semua data hanya tersimpan di HP ini dan tidak dikirim ke mana pun.</p>';
 }
+
 async function ekspor(){
   const data = await semuaData();
   const isi = { aplikasi: CONFIG.namaAplikasi, versiFile: 1, dibuat: new Date().toISOString(), data };
@@ -1019,7 +991,7 @@ async function impor(input){
     if (!isi || typeof isi.data !== 'object') throw new Error('format');
     if (!confirm('Data di HP ini akan diganti dengan isi file cadangan. Lanjutkan?')) { input.value = ''; return; }
     await kosongkan();
-    const boleh = ['profil','air','gerak','tantangan','terakhirEkspor','setelan'];
+    const boleh = ['profil','air','gerak','tantangan','terakhirEkspor','setelan','menuHari'];
     for (const k of Object.keys(isi.data)) if (boleh.includes(k)) await simpan(k, isi.data[k]);
     PROFIL = (await ambil('profil')) || null;
     alert('Data berhasil dipulihkan.');
