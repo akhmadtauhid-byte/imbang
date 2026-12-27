@@ -5,70 +5,82 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Imbang - Makan pas, gerak rutin, hidup seimbang</title>
 <meta name="description" content="Diet dan hidup sehat seimbang: menu rumahan Indonesia dengan takaran dapur, gerak rutin dan tidur teratur. Data tersimpan di HP Anda.">
-<meta name="theme-color" content="#2f8f5b">
+<meta name="theme-color" content="#c2255c">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{
-  --hijau:#2f8f5b; --hijau-tua:#1f6b43; --hijau-muda:#e6f4ec; --krem:#fbf8f2;
-  --oranye:#e8833a; --oranye-muda:#fdeee2; --merah:#c0392b; --merah-muda:#fbe9e7;
-  --teks:#1e2a24; --teks2:#5d6b63; --garis:#e3e7e4; --putih:#fff;
+  /* Tema merah agak pink */
+  --hijau:#c2255c; --hijau-tua:#9c1d4a; --hijau-muda:#fde8ef; --krem:#fff6f8;
+  --aksen:#ff8fab; --oranye:#e8833a; --oranye-muda:#fff3e6; --merah:#b42318; --merah-muda:#fdecea;
+  --teks:#2b1a21; --teks2:#6e5a62; --garis:#f3dfe6; --putih:#fff;
+  --bayang:0 6px 18px rgba(194,37,92,.10);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--krem);color:var(--teks);line-height:1.45;padding-bottom:84px}
-header{background:var(--hijau);color:#fff;padding:18px 18px 22px;border-radius:0 0 22px 22px}
+header{background:linear-gradient(135deg,#f06595 0%,#c2255c 60%,#9c1d4a 100%);color:#fff;padding:22px 18px 30px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12)}
+header::before{content:"";position:absolute;right:60px;bottom:-60px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.08)}
 header .merek{display:flex;align-items:center;gap:10px}
-header .logo{width:38px;height:38px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
-header h1{font-size:20px;margin:0}
+header .logo{width:44px;height:44px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+header h1{font-size:22px;margin:0;letter-spacing:.3px}
 header p{margin:2px 0 0;font-size:13px;opacity:.9}
-main{max-width:560px;margin:0 auto;padding:14px}
-.kartu{background:var(--putih);border-radius:16px;padding:16px;margin:0 0 12px;box-shadow:0 1px 2px rgba(0,0,0,.05);border:1px solid var(--garis)}
+main{max-width:560px;margin:-14px auto 0;padding:0 14px 14px;position:relative;z-index:1}
+.kartu{background:var(--putih);border-radius:20px;padding:18px;margin:0 0 14px;box-shadow:var(--bayang);border:1px solid var(--garis)}
 .kartu h2{font-size:16px;margin:0 0 8px}
 .kartu h3{font-size:14px;margin:12px 0 6px}
-.utama{background:var(--hijau-muda);border-color:#b9dfc9}
-.angka-besar{font-size:32px;font-weight:700;color:var(--hijau-tua);line-height:1.1}
+.utama{background:linear-gradient(135deg,#fff0f5,#fde2ec);border-color:#f8c3d5}
+.angka-besar{font-size:36px;font-weight:800;color:var(--hijau-tua);line-height:1.1}
 .kecil{font-size:12.5px;color:var(--teks2)}
 .baris{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.tombol{display:inline-block;border:0;border-radius:12px;padding:11px 16px;font-size:15px;font-weight:600;background:var(--hijau);color:#fff;cursor:pointer;text-align:center}
-.tombol.garis{background:#fff;color:var(--hijau-tua);border:1.5px solid var(--hijau)}
-.tombol.bahaya{background:#fff;color:var(--merah);border:1.5px solid var(--merah)}
+.tombol{display:inline-block;border:0;border-radius:14px;padding:12px 18px;font-size:15px;font-weight:700;background:linear-gradient(135deg,#d6336c,#b0194e);color:#fff;cursor:pointer;text-align:center;box-shadow:0 4px 10px rgba(194,37,92,.25)}
+.tombol:active{transform:scale(.98)}
+.tombol.garis{background:#fff;color:var(--hijau-tua);border:1.5px solid var(--hijau);box-shadow:none}
+.tombol.bahaya{background:#fff;color:var(--merah);border:1.5px solid var(--merah);box-shadow:none}
 .tombol.penuh{width:100%}
 .tombol:disabled{opacity:.5}
 label{display:block;font-size:13.5px;font-weight:600;margin:10px 0 4px}
-input[type=number],select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid var(--garis);border-radius:10px;background:#fff;color:var(--teks)}
+input[type=number],select{width:100%;padding:11px 12px;font-size:16px;border:1.5px solid var(--garis);border-radius:12px;background:#fff;color:var(--teks)}
+input[type=number]:focus,select:focus{outline:none;border-color:var(--hijau);box-shadow:0 0 0 3px rgba(194,37,92,.15)}
+.centang input{accent-color:var(--hijau)}
 .pilihan{display:flex;gap:8px;flex-wrap:wrap}
 .pilihan label{flex:1;min-width:90px;margin:0;font-weight:500;border:1.5px solid var(--garis);border-radius:10px;padding:9px;text-align:center;cursor:pointer;background:#fff}
 .pilihan input{display:none}
 .pilihan input:checked+span{color:var(--hijau-tua);font-weight:700}
-.pilihan label:has(input:checked){border-color:var(--hijau);background:var(--hijau-muda)}
+.pilihan label:has(input:checked){border-color:var(--hijau);background:var(--hijau-muda);box-shadow:0 2px 8px rgba(194,37,92,.15)}
 .centang{display:flex;gap:8px;align-items:flex-start;font-weight:500;margin:6px 0}
 .centang input{width:20px;height:20px;margin-top:1px;flex:none}
 .peringatan{background:var(--oranye-muda);border:1px solid #f4c9a5;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:10px 0}
-.info-kotak{background:var(--hijau-muda);border:1px solid #b9dfc9;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:10px 0}
+.info-kotak{background:var(--hijau-muda);border:1px solid #f8c3d5;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:10px 0}
 .bahaya-kotak{background:var(--merah-muda);border:1px solid #f1b9b1;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:10px 0}
 .air{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .gelas{width:30px;height:38px;border:2px solid #7fb3d5;border-top:0;border-radius:0 0 8px 8px;position:relative;overflow:hidden;background:#fff}
 .gelas.isi::after{content:"";position:absolute;left:0;right:0;bottom:0;height:80%;background:#9fd0ef}
 .hasil-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.hasil-grid .kotak{background:var(--krem);border-radius:12px;padding:10px}
-.hasil-grid .nilai{font-size:20px;font-weight:700}
+.hasil-grid .kotak{background:var(--hijau-muda);border-radius:14px;padding:12px}
+.hasil-grid .nilai{font-size:21px;font-weight:800;color:var(--hijau-tua)}
 .makan{border-top:1px dashed var(--garis);padding-top:8px;margin-top:8px}
 .makan:first-of-type{border-top:0}
 .item{display:flex;justify-content:space-between;font-size:14px;padding:2px 0}
 .item span:last-child{color:var(--teks2);white-space:nowrap;margin-left:8px}
+.tabel{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}
+.tabel th,.tabel td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--garis)}
+.tabel th{color:var(--teks2);font-weight:600;font-size:12.5px}
+.tabel td:nth-child(n+2),.tabel th:nth-child(n+2){text-align:right}
 .lencana{font-size:44px;text-align:center}
 .hari-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
 .hari{aspect-ratio:1;border-radius:10px;border:1.5px solid var(--garis);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;background:#fff}
-.hari.selesai{background:var(--hijau);color:#fff;border-color:var(--hijau)}
-.hari.ini{border-color:var(--oranye);border-width:2.5px}
+.hari.selesai{background:linear-gradient(135deg,#d6336c,#b0194e);color:#fff;border-color:var(--hijau)}
+.hari.ini{border-color:var(--aksen);border-width:2.5px}
 .terkunci{opacity:.75}
-.label-segera{display:inline-block;font-size:11px;font-weight:700;background:var(--oranye-muda);color:#a4561c;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--garis);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:10}
+.label-segera{display:inline-block;font-size:11px;font-weight:700;background:var(--hijau-muda);color:var(--hijau-tua);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--garis);box-shadow:0 -4px 16px rgba(194,37,92,.08);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:10}
 nav button{flex:1;background:none;border:0;font-size:11.5px;color:var(--teks2);padding:4px 0;cursor:pointer}
 nav button .ik{display:block;font-size:20px;line-height:1.2}
-nav button.aktif{color:var(--hijau-tua);font-weight:700}
+nav button.aktif{color:var(--hijau);font-weight:800}
+nav button.aktif .ik{transform:translateY(-2px)}
 .halaman{display:none}
 .halaman.aktif{display:block}
 .modal{position:fixed;inset:0;background:rgba(20,30,25,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
@@ -115,6 +127,16 @@ footer{text-align:center;font-size:12px;color:var(--teks2);margin:8px 0 16px}
     <div class="baris">
       <button class="tombol garis" onclick="ubahAir(-1)">− Gelas</button>
       <button class="tombol" onclick="ubahAir(1)">+ 1 gelas</button>
+    </div>
+  </div>
+
+  <div class="kartu">
+    <div class="baris"><h2>Gerak hari ini</h2><span class="kecil" id="gerakTeks">0 dari 30 menit</span></div>
+    <div style="background:var(--garis);border-radius:999px;height:12px;margin:10px 0;overflow:hidden"><div id="gerakBar" style="background:linear-gradient(90deg,#ff8fab,#c2255c);height:12px;width:0%;transition:width .3s"></div></div>
+    <p class="kecil" id="gerakSaran" style="margin:0 0 10px">Jalan kaki, bersepeda santai atau senam ringan.</p>
+    <div class="baris">
+      <button class="tombol garis" onclick="ubahGerak(-10)">− 10 menit</button>
+      <button class="tombol" onclick="ubahGerak(10)">+ 10 menit</button>
     </div>
   </div>
 
@@ -193,6 +215,7 @@ footer{text-align:center;font-size:12px;color:var(--teks2);margin:8px 0 16px}
       <div class="kotak"><div class="kecil">Air minum</div><div class="nilai" id="hAir">-</div><div class="kecil" id="hAirKet"></div></div>
     </div>
     <div id="hCatatan"></div>
+    <div id="hGerak"></div>
     <p class="kecil">IMT memakai klasifikasi Kemenkes. Kalori memakai rumus Mifflin-St Jeor dikali faktor aktivitas. Ini perkiraan untuk edukasi, bukan saran medis.</p>
   </div>
 </section>
@@ -242,7 +265,7 @@ footer{text-align:center;font-size:12px;color:var(--teks2);margin:8px 0 16px}
     <p class="kecil" id="statusPustaka"></p>
     <button class="tombol bahaya penuh" onclick="hapusSemua()">Hapus semua data di HP ini</button>
   </div>
-  <footer>Versi purwarupa 0.1</footer>
+  <footer>Versi purwarupa 0.2</footer>
 </section>
 
 </main>
@@ -378,14 +401,23 @@ function hitungKebutuhan(p){
   let target = tdee;
   let tingkat = 'info';
 
-  if (p.kondisi.length > 0){
-    tujuan = 'jaga';
+  // Kondisi yang tidak boleh diberi defisit kalori otomatis
+  const blokDefisit = ['hamil','menyusui','ginjal','gangguan-makan'].filter(k => p.kondisi.includes(k));
+  if (blokDefisit.length > 0){
+    if (tujuan === 'turun') tujuan = 'jaga';
     tingkat = 'peringatan';
-    catatan.push('Karena ada kondisi khusus yang Anda centang, aplikasi tidak memberi target pengurangan kalori. Bicarakan target yang aman dengan dokter atau ahli gizi.');
+    catatan.push('Karena kondisi yang Anda centang (' + blokDefisit.map(k => ({hamil:'hamil',menyusui:'menyusui',ginjal:'penyakit ginjal','gangguan-makan':'gangguan makan'})[k]).join(', ') + '), aplikasi tidak memberi target pengurangan kalori. Bicarakan target yang aman dengan dokter atau ahli gizi.');
     if (p.kondisi.includes('gangguan-makan')){
       tingkat = 'bahaya';
       catatan.push('Bila Anda sedang berjuang dengan pola makan, Anda tidak sendiri. Bicara dengan dokter, psikolog atau orang yang Anda percaya bisa sangat membantu.');
     }
+  }
+  // Diabetes dan tekanan darah tinggi: turun berat bertahap tetap boleh, dengan pengingat
+  if (blokDefisit.length === 0 && (p.kondisi.includes('diabetes') || p.kondisi.includes('hipertensi'))){
+    tingkat = 'peringatan';
+    catatan.push('Untuk diabetes atau tekanan darah tinggi, menurunkan berat badan secara bertahap umumnya membantu. Tetap bicarakan target dan obat Anda dengan dokter, karena kebutuhan bisa berubah saat pola makan berubah.');
+    if (p.kondisi.includes('hipertensi')) catatan.push('Untuk tekanan darah tinggi, batasi garam, kecap asin, ikan asin dan makanan kemasan.');
+    if (p.kondisi.includes('diabetes')) catatan.push('Untuk diabetes, bagi makan menjadi porsi teratur dan batasi minuman manis. Jangan melewatkan makan bila memakai obat penurun gula.');
   }
   const perluTenagaKes = p.kondisi.includes('hamil') || p.kondisi.includes('menyusui');
   if (perluTenagaKes){
@@ -451,6 +483,7 @@ async function hitung(){
   $('galatForm').textContent = galat;
   if (galat){ $('kartuHasil').classList.add('sembunyi'); return; }
   const h = hitungKebutuhan(p);
+  h.gerak = rencanaGerak(p, h);
   PROFIL = Object.assign({}, p, { hasil: h, diperbarui: tanggalHariIni() });
   await simpan('profil', PROFIL);
   tampilHasil(h);
@@ -467,6 +500,7 @@ function tampilHasil(h){
   $('hAirKet').textContent = 'sekitar ' + (h.airMl / 1000).toFixed(1).replace('.', ',') + ' liter';
   const kelas = h.tingkat === 'bahaya' ? 'bahaya-kotak' : (h.tingkat === 'peringatan' ? 'peringatan' : 'info-kotak');
   $('hCatatan').innerHTML = h.catatan.map(c => '<div class="' + kelas + '">' + esc(c) + '</div>').join('');
+  if (h.gerak) tampilRencanaGerak(h.gerak); else $('hGerak').innerHTML = '';
   $('kartuHasil').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
@@ -486,6 +520,53 @@ function tampilHasilTanpaGulir(h){
   Element.prototype.scrollIntoView = asli;
 }
 
+// ===================== RENCANA GERAK =====================
+// Nilai MET perkiraan dari Compendium of Physical Activities.
+const AKTIVITAS_GERAK = [
+  { nama: 'Jalan kaki santai', met: 3.0 },
+  { nama: 'Jalan kaki cepat', met: 4.3 },
+  { nama: 'Bersepeda santai', met: 4.0 },
+  { nama: 'Senam aerobik ringan', met: 5.0 },
+  { nama: 'Menyapu, mengepel, berkebun', met: 3.3 }
+];
+function kkalGerak(met, berat, menit){ return Math.round(met * 3.5 * berat / 200 * menit); }
+function rencanaGerak(p, h){
+  const tujuan = h.tujuanDipakai;
+  let target = tujuan === 'turun' ? 45 : 30;      // menit per hari, 5 hari seminggu
+  const mulaiMenurutAktivitas = { '1.2': 15, '1.375': 25, '1.55': 35, '1.725': 45 };
+  let mulai = Math.min(target, mulaiMenurutAktivitas[String(p.aktivitas)] || 20);
+  const catatan = [];
+  const kondisiBerisiko = ['hipertensi','diabetes','ginjal','hamil','menyusui'].filter(k => p.kondisi.includes(k));
+  if (kondisiBerisiko.length || p.usia >= 60 || h.imt >= 30){
+    target = Math.min(target, 30);
+    mulai = Math.min(mulai, 15);
+  }
+  if (kondisiBerisiko.length){
+    catatan.push('Bicarakan dulu dengan dokter sebelum menambah olahraga. Pilih intensitas ringan sampai sedang: masih bisa bicara saat bergerak. Hindari angkat beban berat dan menahan napas saat mengejan.');
+  }
+  if (p.kondisi.includes('hipertensi')) catatan.push('Untuk tekanan darah tinggi, mulai dan akhiri dengan pemanasan serta pendinginan 5 menit.');
+  if (p.kondisi.includes('diabetes')) catatan.push('Untuk diabetes, bawa camilan manis kecil saat olahraga bila memakai obat penurun gula, dan periksa kaki setelahnya.');
+  if (p.kondisi.includes('hamil')) catatan.push('Saat hamil, pilih jalan kaki atau senam hamil yang dianjurkan bidan.');
+  if (h.imt >= 30) catatan.push('Pilih gerak yang ringan untuk lutut, seperti jalan kaki, bersepeda santai atau senam di kursi.');
+  catatan.push('Hentikan dan cari pertolongan bila muncul nyeri dada, sesak berat, pusing hebat atau jantung berdebar tidak biasa.');
+  const tampilKkal = !p.kondisi.includes('gangguan-makan');
+  const daftar = AKTIVITAS_GERAK.map(a => ({ nama: a.nama, menit: target, kkal: kkalGerak(a.met, p.berat, target) }));
+  return { target, mulai, hari: 5, daftar, catatan, tampilKkal, kekuatan: tujuan === 'naik' || tujuan === 'jaga' || tujuan === 'turun' };
+}
+function tampilRencanaGerak(r){
+  const baris = r.daftar.map(a => '<tr><td>' + esc(a.nama) + '</td><td>' + a.menit + ' menit</td>' + (r.tampilKkal ? '<td>± ' + a.kkal + ' kkal</td>' : '') + '</tr>').join('');
+  const kepala = '<tr><th>Pilih salah satu</th><th>Durasi</th>' + (r.tampilKkal ? '<th>Terbakar</th>' : '') + '</tr>';
+  const bertahap = r.mulai < r.target ? 'Mulai dari <b>' + r.mulai + ' menit</b> sehari, tambah 5 menit setiap minggu sampai ' + r.target + ' menit.' : 'Pertahankan ' + r.target + ' menit sehari.';
+  $('hGerak').innerHTML = '<h3>Gerak harian</h3>' +
+    '<div class="hasil-grid"><div class="kotak"><div class="kecil">Target gerak</div><div class="nilai">' + r.target + ' menit</div><div class="kecil">sehari, ' + r.hari + ' hari seminggu</div></div>' +
+    '<div class="kotak"><div class="kecil">Mulai dari</div><div class="nilai">' + r.mulai + ' menit</div><div class="kecil">boleh dibagi 2-3 kali</div></div></div>' +
+    '<p style="font-size:14px;margin:10px 0 4px">' + bertahap + '</p>' +
+    '<table class="tabel">' + kepala + baris + '</table>' +
+    '<p class="kecil" style="margin:4px 0">Tambah latihan kekuatan ringan 2 kali seminggu, misalnya duduk-berdiri dari kursi atau push-up ke dinding, 2 set masing-masing 10 kali.</p>' +
+    r.catatan.map(c => '<div class="peringatan">' + esc(c) + '</div>').join('') +
+    (r.tampilKkal ? '<p class="kecil">Angka kalori terbakar adalah perkiraan dari nilai MET dan berat badan Anda. Target kalori makan sudah memperhitungkan aktivitas yang Anda pilih.</p>' : '');
+}
+
 // ===================== BERANDA =====================
 async function segarkanBeranda(){
   const jam = new Date().getHours();
@@ -503,6 +584,7 @@ async function segarkanBeranda(){
     $('targetAda').classList.add('sembunyi');
   }
   await tampilAir();
+  await tampilGerak();
   await tampilTantanganBeranda();
   tampilTips();
 }
@@ -526,6 +608,29 @@ async function ubahAir(n){
   tampilAir();
 }
 
+async function tampilGerak(){
+  const gerak = (await ambil('gerak')) || {};
+  const menit = gerak[tanggalHariIni()] || 0;
+  const r = PROFIL && PROFIL.hasil && PROFIL.hasil.gerak;
+  const target = r ? (r.mulai < r.target ? r.mulai : r.target) : 30;
+  $('gerakTeks').textContent = menit + ' dari ' + target + ' menit';
+  $('gerakBar').style.width = Math.min(100, Math.round(menit / target * 100)) + '%';
+  if (r && r.tampilKkal && PROFIL.berat){
+    const kkal = kkalGerak(4.3, PROFIL.berat, menit);
+    $('gerakSaran').textContent = menit > 0 ? 'Setara jalan cepat sekitar ' + kkal + ' kkal. ' + (menit >= target ? 'Target hari ini tercapai!' : 'Sisa ' + (target - menit) + ' menit.') : 'Jalan kaki, bersepeda santai atau senam ringan. Boleh dicicil 10 menit.';
+  } else {
+    $('gerakSaran').textContent = menit >= target ? 'Target hari ini tercapai!' : 'Jalan kaki, bersepeda santai atau senam ringan. Boleh dicicil 10 menit.';
+  }
+}
+async function ubahGerak(n){
+  const gerak = (await ambil('gerak')) || {};
+  const k = tanggalHariIni();
+  gerak[k] = Math.max(0, Math.min(300, (gerak[k] || 0) + n));
+  Object.keys(gerak).sort().slice(0, -60).forEach(x => delete gerak[x]);
+  await simpan('gerak', gerak);
+  tampilGerak();
+}
+
 function tampilTips(){
   if (!PUSTAKA){ $('tipsHariIni').textContent = 'Tips akan muncul setelah pustaka menu dimuat.'; return; }
   const tips = PUSTAKA.tips;
@@ -539,13 +644,44 @@ function totalMenu(m){
   m.waktu.forEach(w => w.item.forEach(i => { kkal += i.kkal; harga += i.harga || 0; }));
   return {kkal, harga};
 }
-function saranPenyesuaian(selisih){
-  if (Math.abs(selisih) < 80) return 'Sudah pas dengan target Anda.';
-  const porsi = Math.round(Math.abs(selisih) / 90 * 2) / 2;
-  const teks = porsi === 0.5 ? '1/2 centong' : (porsi % 1 === 0 ? porsi + ' centong' : Math.floor(porsi) + ' 1/2 centong');
-  return selisih > 0
-    ? 'Untuk target Anda, tambah sekitar ' + teks + ' nasi atau buah dan tempe dalam sehari.'
-    : 'Untuk target Anda, kurangi sekitar ' + teks + ' nasi dalam sehari.';
+function teksCentong(setengah){
+  // setengah = jumlah 1/2 centong
+  const utuh = Math.floor(setengah / 2), sisa = setengah % 2;
+  if (utuh === 0) return '1/2 centong';
+  return utuh + (sisa ? ' 1/2' : '') + ' centong';
+}
+function saranPenyesuaian(selisih, tujuan, target){
+  if (Math.abs(selisih) < 100) return 'Sudah pas dengan target Anda.';
+  if (selisih < 0){
+    const lebih = -selisih;
+    if (lebih <= 130) return 'Menu ini sedikit di atas target Anda. Kurangi nasi 1/2 centong dalam sehari.';
+    if (lebih <= 230) return 'Menu ini di atas target Anda. Kurangi nasi 1 centong dalam sehari, misalnya nasi malam.';
+    return 'Menu ini jauh di atas target Anda. Kurangi nasi 1 centong dan ganti selingan dengan buah, atau pilih menu lain.';
+  }
+  // Menu di bawah target: tambah sedikit demi sedikit, dengan batas wajar
+  const opsi = [
+    { kunci:'nasi', kkal:90, maks:4 },   // 1/2 centong, paling banyak 2 centong
+    { kunci:'tempe', kkal:80, maks:2 },
+    { kunci:'buah', kkal:50, maks:2 }
+  ];
+  const jumlah = { nasi:0, tempe:0, buah:0 };
+  let sisa = selisih, tambah = 0, maju = true;
+  while (sisa >= 60 && maju){
+    maju = false;
+    for (const o of opsi){
+      if (sisa >= 60 && jumlah[o.kunci] < o.maks){ jumlah[o.kunci]++; sisa -= o.kkal; tambah += o.kkal; maju = true; }
+    }
+  }
+  const bagian = [];
+  if (jumlah.nasi) bagian.push(teksCentong(jumlah.nasi) + ' nasi');
+  if (jumlah.tempe) bagian.push(jumlah.tempe + ' potong tempe atau tahu');
+  if (jumlah.buah) bagian.push(jumlah.buah + ' porsi buah');
+  const daftar = bagian.length > 1 ? bagian.slice(0, -1).join(', ') + ' dan ' + bagian.slice(-1) : bagian[0];
+  let teks = (tujuan === 'turun' && target)
+    ? 'Walau tujuan Anda turun berat badan, tubuh Anda tetap butuh sekitar ' + angka(target) + ' kkal sehari agar turunnya aman. Menu ini lebih kecil, jadi tambah ' + daftar + ' dalam sehari (sekitar +' + tambah + ' kkal).'
+    : 'Menu ini di bawah target Anda. Tambah ' + daftar + ' dalam sehari (sekitar +' + tambah + ' kkal).';
+  if (sisa > 150) teks += ' Kebutuhan Anda masih lebih besar dari menu contoh ini, jadi porsi lauk dan sayur juga boleh ditambah.';
+  return teks;
 }
 function tampilMenu(){
   if (!PUSTAKA){ $('daftarMenu').innerHTML = '<div class="kartu">Menu belum bisa dimuat. Pastikan file ' + esc(CONFIG.fileMenu) + ' ada di folder yang sama, lalu buka lewat GitHub Pages.</div>'; return; }
@@ -557,7 +693,7 @@ function tampilMenu(){
       '<div class="makan"><h3 style="margin:4px 0">' + esc(w.nama) + '</h3>' +
       w.item.map(i => '<div class="item"><span>' + esc(i.nama) + ' · ' + esc(i.porsi) + '</span><span>' + i.kkal + ' kkal</span></div>').join('') +
       '</div>').join('');
-    const saran = target ? '<div class="peringatan">' + esc(saranPenyesuaian(target - t.kkal)) + '</div>' : '';
+    const saran = target ? '<div class="peringatan">' + esc(saranPenyesuaian(target - t.kkal, PROFIL.hasil.tujuanDipakai, target)) + '</div>' : '';
     return '<div class="kartu"><div class="baris"><h2 style="margin:0">' + esc(m.nama) + '</h2></div>' +
       '<div class="kecil">' + esc(m.keterangan) + '</div>' +
       '<div class="baris" style="margin:8px 0"><span><b>' + angka(t.kkal) + ' kkal</b> sehari</span><span class="kecil">± Rp' + angka(t.harga) + ' per orang</span></div>' +
@@ -667,7 +803,7 @@ async function impor(input){
     if (!isi || typeof isi.data !== 'object') throw new Error('format');
     if (!confirm('Data di HP ini akan diganti dengan isi file cadangan. Lanjutkan?')) { input.value = ''; return; }
     await kosongkan();
-    const boleh = ['profil','air','tantangan','terakhirEkspor','setelan'];
+    const boleh = ['profil','air','gerak','tantangan','terakhirEkspor','setelan'];
     for (const k of Object.keys(isi.data)) if (boleh.includes(k)) await simpan(k, isi.data[k]);
     PROFIL = (await ambil('profil')) || null;
     alert('Data berhasil dipulihkan.');
@@ -707,6 +843,7 @@ async function init(){
   const setelan = await ambil('setelan');
   if (!setelan || !setelan.setuju) $('modalAwal').classList.remove('sembunyi');
   PROFIL = (await ambil('profil')) || null;
+  if (PROFIL && PROFIL.hasil && !PROFIL.hasil.gerak){ PROFIL.hasil.gerak = rencanaGerak(PROFIL, PROFIL.hasil); await simpan('profil', PROFIL); }
   await muatPustaka();
   isiFormDariProfil();
   await segarkanBeranda();
