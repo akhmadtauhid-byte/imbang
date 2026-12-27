@@ -1,6 +1,6 @@
 // Service worker: simpan file aplikasi agar bisa dibuka tanpa internet.
 // Naikkan angka versi setiap kali file aplikasi diganti, supaya HP pengguna memuat versi baru.
-const VERSI = 'imbang-v2';
+const VERSI = 'imbang-v4';
 const FILE = ['./', './index.html', './pustaka-menu.json', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -19,4 +19,10 @@ self.addEventListener('fetch', e => {
       return r;
     }).catch(() => caches.match(e.request, {ignoreSearch: true}))
   );
+});
+
+// Ketuk notifikasi: buka aplikasi
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(clients.matchAll({ type: 'window' }).then(l => l.length ? l[0].focus() : clients.openWindow('./')));
 });
