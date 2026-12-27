@@ -1,0 +1,129 @@
+{
+  "versi": "0.1-contoh",
+  "status": "CONTOH: nilai kalori dan harga adalah perkiraan kasar, belum dihitung dari TKPI dan belum ditinjau ahli gizi. Ganti sebelum aplikasi dipakai umum.",
+  "catatanTakaran": "1 centong nasi sekitar 100 g; 1 mangkuk sayur sekitar 100-150 g; 1 potong lauk sekitar 40-50 g; 1 gelas 250 ml.",
+  "menuContoh": [
+    {
+      "id": "A",
+      "nama": "Menu Rumahan Jawa",
+      "keterangan": "Pepes ikan, sayur asem, tempe bacem",
+      "waktu": [
+        { "nama": "Pagi", "item": [
+          { "nama": "Nasi putih", "porsi": "1 centong", "kkal": 175, "harga": 1500 },
+          { "nama": "Telur dadar", "porsi": "1 butir", "kkal": 95, "harga": 2500 },
+          { "nama": "Tumis kangkung", "porsi": "1 mangkuk", "kkal": 60, "harga": 1500 }
+        ]},
+        { "nama": "Selingan pagi", "item": [
+          { "nama": "Pisang", "porsi": "1 buah sedang", "kkal": 90, "harga": 1500 }
+        ]},
+        { "nama": "Siang", "item": [
+          { "nama": "Nasi putih", "porsi": "1 centong", "kkal": 175, "harga": 1500 },
+          { "nama": "Pepes ikan kembung", "porsi": "1 potong", "kkal": 150, "harga": 5000 },
+          { "nama": "Sayur asem", "porsi": "1 mangkuk", "kkal": 70, "harga": 2000 },
+          { "nama": "Tempe bacem", "porsi": "1 potong", "kkal": 110, "harga": 1000 }
+        ]},
+        { "nama": "Selingan sore", "item": [
+          { "nama": "Pepaya", "porsi": "1 potong", "kkal": 45, "harga": 1000 }
+        ]},
+        { "nama": "Malam", "item": [
+          { "nama": "Nasi putih", "porsi": "3/4 centong", "kkal": 130, "harga": 1100 },
+          { "nama": "Sop sayur dan ayam", "porsi": "1 mangkuk", "kkal": 140, "harga": 4000 },
+          { "nama": "Tahu kukus", "porsi": "1 potong", "kkal": 80, "harga": 1000 }
+        ]}
+      ]
+    },
+    {
+      "id": "B",
+      "nama": "Menu Pecel dan Ayam Bakar",
+      "keterangan": "Pecel sayur, ayam bakar tanpa kulit, tongkol balado",
+      "waktu": [
+        { "nama": "Pagi", "item": [
+          { "nama": "Nasi putih", "porsi": "1 centong", "kkal": 175, "harga": 1500 },
+          { "nama": "Pecel sayur (sambal kacang 1 sdm)", "porsi": "1 piring kecil", "kkal": 150, "harga": 3000 },
+          { "nama": "Tempe goreng tipis", "porsi": "1 potong", "kkal": 80, "harga": 800 }
+        ]},
+        { "nama": "Selingan pagi", "item": [
+          { "nama": "Jeruk", "porsi": "1 buah", "kkal": 45, "harga": 1500 }
+        ]},
+        { "nama": "Siang", "item": [
+          { "nama": "Nasi putih", "porsi": "1 centong", "kkal": 175, "harga": 1500 },
+          { "nama": "Ayam bakar tanpa kulit", "porsi": "1 potong", "kkal": 165, "harga": 7000 },
+          { "nama": "Sayur bening bayam", "porsi": "1 mangkuk", "kkal": 35, "harga": 1500 },
+          { "nama": "Sambal tomat", "porsi": "1 sendok makan", "kkal": 15, "harga": 500 }
+        ]},
+        { "nama": "Selingan sore", "item": [
+          { "nama": "Ubi rebus", "porsi": "1 potong sedang", "kkal": 90, "harga": 1000 }
+        ]},
+        { "nama": "Malam", "item": [
+          { "nama": "Nasi putih", "porsi": "3/4 centong", "kkal": 130, "harga": 1100 },
+          { "nama": "Tongkol balado", "porsi": "1 potong", "kkal": 140, "harga": 4000 },
+          { "nama": "Tumis buncis", "porsi": "1 mangkuk", "kkal": 70, "harga": 2000 }
+        ]}
+      ]
+    },
+    {
+      "id": "C",
+      "nama": "Menu Nasi Merah dan Pindang",
+      "keterangan": "Nasi merah, garang asem, pindang bandeng",
+      "waktu": [
+        { "nama": "Pagi", "item": [
+          { "nama": "Nasi merah", "porsi": "1 centong", "kkal": 150, "harga": 2000 },
+          { "nama": "Telur rebus", "porsi": "1 butir", "kkal": 75, "harga": 2500 },
+          { "nama": "Oseng labu siam", "porsi": "1 mangkuk", "kkal": 60, "harga": 1500 }
+        ]},
+        { "nama": "Selingan pagi", "item": [
+          { "nama": "Semangka", "porsi": "1 potong", "kkal": 30, "harga": 1000 }
+        ]},
+        { "nama": "Siang", "item": [
+          { "nama": "Nasi merah", "porsi": "1 centong", "kkal": 150, "harga": 2000 },
+          { "nama": "Garang asem ayam", "porsi": "1 mangkuk", "kkal": 180, "harga": 7000 },
+          { "nama": "Tempe kukus", "porsi": "1 potong", "kkal": 70, "harga": 800 },
+          { "nama": "Lalapan timun dan kemangi", "porsi": "1 piring kecil", "kkal": 15, "harga": 1000 }
+        ]},
+        { "nama": "Selingan sore", "item": [
+          { "nama": "Kacang tanah rebus", "porsi": "1 genggam", "kkal": 100, "harga": 1500 }
+        ]},
+        { "nama": "Malam", "item": [
+          { "nama": "Nasi merah", "porsi": "3/4 centong", "kkal": 115, "harga": 1500 },
+          { "nama": "Pindang bandeng", "porsi": "1 potong", "kkal": 150, "harga": 5000 },
+          { "nama": "Capcay sayur", "porsi": "1 mangkuk", "kkal": 90, "harga": 3000 }
+        ]}
+      ]
+    }
+  ],
+  "penyesuaian": [
+    { "nama": "Nasi", "porsi": "1/2 centong", "kkal": 90 },
+    { "nama": "Buah", "porsi": "1 porsi", "kkal": 50 },
+    { "nama": "Tempe atau tahu", "porsi": "1 potong", "kkal": 80 }
+  ],
+  "tips": [
+    "Isi separuh piring dengan sayur dan buah, seperempat nasi, seperempat lauk.",
+    "Minum air putih sebelum merasa haus, terutama saat cuaca panas.",
+    "Ganti minuman manis dengan air putih atau teh tanpa gula, mulai satu gelas sehari.",
+    "Pilih lauk yang dikukus, direbus, dipepes atau dibakar lebih sering daripada digoreng.",
+    "Batasi garam: kurangi kecap asin, ikan asin dan penyedap saat memasak.",
+    "Makan perlahan. Beri jeda sebelum menambah nasi, rasa kenyang butuh waktu.",
+    "Sarapan ringan lebih baik daripada melewatkannya lalu makan berlebihan siang hari.",
+    "Jalan kaki 10 sampai 15 menit setelah makan membantu tubuh terasa lebih ringan.",
+    "Siapkan buah yang sudah dipotong di kulkas, supaya camilan sehat mudah diambil.",
+    "Tidur cukup membantu menahan rasa lapar berlebih keesokan harinya.",
+    "Belanja dengan daftar, supaya tidak tergoda jajanan tinggi gula dan minyak.",
+    "Tempe dan tahu adalah sumber protein yang murah dan mudah diolah.",
+    "Kurangi gorengan bertahap: dari setiap hari menjadi dua hari sekali.",
+    "Tarik napas dalam beberapa kali saat stres, sebelum mencari camilan."
+  ],
+  "tantangan": {
+    "id": "piring-sehat-7",
+    "pilar": "Makan",
+    "nama": "Piring Sehat 7 Hari",
+    "hari": [
+      { "tugas": "Isi separuh piring dengan sayur dan buah, sekali hari ini.", "alasan": "Sayur dan buah mengenyangkan dengan kalori rendah." },
+      { "tugas": "Ganti satu minuman manis dengan air putih.", "alasan": "Minuman manis menambah kalori tanpa rasa kenyang." },
+      { "tugas": "Pilih satu lauk kukus, rebus atau pepes, bukan goreng.", "alasan": "Mengurangi minyak tanpa mengurangi rasa." },
+      { "tugas": "Makan buah sebagai camilan sore.", "alasan": "Menggantikan jajanan manis dan gorengan." },
+      { "tugas": "Kurangi nasi seperempat centong di makan malam.", "alasan": "Pengurangan kecil yang mudah dipertahankan." },
+      { "tugas": "Tambah satu porsi tempe atau tahu.", "alasan": "Protein membantu kenyang lebih lama." },
+      { "tugas": "Ulangi piring sehat di dua kali makan hari ini.", "alasan": "Menguatkan kebiasaan yang sudah dimulai." }
+    ]
+  }
+}
